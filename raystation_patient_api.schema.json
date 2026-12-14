@@ -1,0 +1,440 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.raystation/catalog/raystation_patient_api.schema.json",
+  "title": "RayStation Patient-root Clinical Scripting API catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "catalogMetadata",
+    "classDefinitions",
+    "usageContexts",
+    "supportingTypes",
+    "duplicateGroups",
+    "statistics",
+    "limitations"
+  ],
+  "properties": {
+    "catalogMetadata": { "$ref": "#/$defs/catalogMetadata" },
+    "classDefinitions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/classDefinition" }
+    },
+    "usageContexts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/usageContext" }
+    },
+    "supportingTypes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/supportingType" }
+    },
+    "duplicateGroups": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/duplicateGroup" }
+    },
+    "statistics": { "$ref": "#/$defs/statistics" },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/limitation" }
+    }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "definitionId": { "type": "string", "pattern": "^cls_[a-f0-9]{64}$" },
+    "memberId": { "type": "string", "pattern": "^mem_[a-f0-9]{64}$" },
+    "contextId": { "type": "string", "pattern": "^ctx_[a-f0-9]{64}$" },
+    "typeId": { "type": "string", "pattern": "^typ_[a-f0-9]{64}$" },
+    "nonNegativeInteger": { "type": "integer", "minimum": 0 },
+    "stringArray": { "type": "array", "items": { "type": "string" } },
+    "integerArray": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/nonNegativeInteger" }
+    },
+    "catalogMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "catalogVersion",
+        "schemaVersion",
+        "schemaUri",
+        "documentationVersion",
+        "domainModel",
+        "aggregateRoot",
+        "source",
+        "generator"
+      ],
+      "properties": {
+        "catalogVersion": { "const": "1.0.0" },
+        "schemaVersion": { "const": "1.0.0" },
+        "schemaUri": { "const": "./raystation_patient_api.schema.json" },
+        "documentationVersion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "basis"],
+          "properties": {
+            "value": { "type": "string", "minLength": 1 },
+            "basis": { "enum": ["source_directory_label", "user_override"] }
+          }
+        },
+        "domainModel": { "const": "Patient" },
+        "aggregateRoot": { "const": "Patient" },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["relativePath", "sha256", "parser", "basis"],
+          "properties": {
+            "relativePath": { "type": "string", "minLength": 1 },
+            "sha256": { "$ref": "#/$defs/sha256" },
+            "parser": { "const": "balanced_json_literal" },
+            "basis": { "const": "source" }
+          }
+        },
+        "generator": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "version"],
+          "properties": {
+            "name": { "const": "raystation_patient_catalog" },
+            "version": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "sourceOccurrence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["classOrdinal", "memberOrdinal"],
+      "properties": {
+        "classOrdinal": { "$ref": "#/$defs/nonNegativeInteger" },
+        "memberOrdinal": { "$ref": "#/$defs/nonNegativeInteger" }
+      }
+    },
+    "contextOccurrence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["classOrdinal", "pathOrdinal"],
+      "properties": {
+        "classOrdinal": { "$ref": "#/$defs/nonNegativeInteger" },
+        "pathOrdinal": { "$ref": "#/$defs/nonNegativeInteger" }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["Name", "SourceType", "Kind"],
+      "properties": {
+        "Name": { "type": "string" },
+        "SourceType": { "type": ["string", "null"] },
+        "Kind": { "type": "integer" }
+      }
+    },
+    "typeDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "IsAbstract",
+        "IsList",
+        "IsReference",
+        "IsNullable",
+        "IsValueType",
+        "IsEnum",
+        "IsCompositeType",
+        "IsConvertableToDictionary",
+        "NameCSharp",
+        "NameCPython",
+        "DescriptiveName",
+        "SubTypeNames",
+        "EnumValues",
+        "References"
+      ],
+      "properties": {
+        "IsAbstract": { "type": "boolean" },
+        "IsList": { "type": "boolean" },
+        "IsReference": { "type": "boolean" },
+        "IsNullable": { "type": "boolean" },
+        "IsValueType": { "type": "boolean" },
+        "IsEnum": { "type": "boolean" },
+        "IsCompositeType": { "type": "boolean" },
+        "IsConvertableToDictionary": { "type": "boolean" },
+        "NameCSharp": { "type": "string" },
+        "NameCPython": { "type": "string" },
+        "DescriptiveName": { "type": "string" },
+        "SubTypeNames": { "$ref": "#/$defs/stringArray" },
+        "EnumValues": { "$ref": "#/$defs/stringArray" },
+        "References": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/reference" }
+        }
+      }
+    },
+    "propertyRaw": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Name",
+        "PythonCompatibleName",
+        "HelpString",
+        "UnindentedHelpString",
+        "Type",
+        "IsReadOnly"
+      ],
+      "properties": {
+        "Name": { "type": "string" },
+        "PythonCompatibleName": { "type": "string" },
+        "HelpString": { "type": "string" },
+        "UnindentedHelpString": { "type": "string" },
+        "Type": { "$ref": "#/$defs/typeDescriptor" },
+        "IsReadOnly": { "type": "boolean" }
+      }
+    },
+    "methodRaw": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Name",
+        "PythonCompatibleName",
+        "HelpString",
+        "UnindentedHelpString",
+        "ArgumentNames",
+        "ArgumentTypes",
+        "OptionalArgumentFlags",
+        "ReturnType",
+        "HasInputs",
+        "IsAction"
+      ],
+      "properties": {
+        "Name": { "type": "string" },
+        "PythonCompatibleName": { "type": "string" },
+        "HelpString": { "type": "string" },
+        "UnindentedHelpString": { "type": "string" },
+        "ArgumentNames": { "$ref": "#/$defs/stringArray" },
+        "ArgumentTypes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/typeDescriptor" }
+        },
+        "OptionalArgumentFlags": {
+          "type": "array",
+          "items": { "type": "boolean" }
+        },
+        "ReturnType": { "$ref": "#/$defs/typeDescriptor" },
+        "HasInputs": { "type": "boolean" },
+        "IsAction": { "type": "boolean" }
+      }
+    },
+    "propertyMember": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["memberId", "kind", "raw", "sourceOccurrences"],
+      "properties": {
+        "memberId": { "$ref": "#/$defs/memberId" },
+        "kind": { "const": "property" },
+        "raw": { "$ref": "#/$defs/propertyRaw" },
+        "sourceOccurrences": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/sourceOccurrence" }
+        }
+      }
+    },
+    "methodMember": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["memberId", "kind", "raw", "sourceOccurrences"],
+      "properties": {
+        "memberId": { "$ref": "#/$defs/memberId" },
+        "kind": { "const": "method" },
+        "raw": { "$ref": "#/$defs/methodRaw" },
+        "sourceOccurrences": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/sourceOccurrence" }
+        }
+      }
+    },
+    "classMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "SubTypes",
+        "IsAggregateRoot",
+        "IsConvertableToDictionary",
+        "Name",
+        "SourceType",
+        "PythonCompatibleName",
+        "PythonCompatibleNameWithoutCollapsedParent"
+      ],
+      "properties": {
+        "SubTypes": { "$ref": "#/$defs/stringArray" },
+        "IsAggregateRoot": { "type": "boolean" },
+        "IsConvertableToDictionary": { "type": "boolean" },
+        "Name": { "type": "string" },
+        "SourceType": { "type": "string" },
+        "PythonCompatibleName": { "type": "string" },
+        "PythonCompatibleNameWithoutCollapsedParent": { "type": "string" }
+      }
+    },
+    "classDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "definitionId",
+        "classMetadata",
+        "properties",
+        "methods",
+        "sourceClassOrdinals"
+      ],
+      "properties": {
+        "definitionId": { "$ref": "#/$defs/definitionId" },
+        "classMetadata": { "$ref": "#/$defs/classMetadata" },
+        "properties": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/propertyMember" }
+        },
+        "methods": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/methodMember" }
+        },
+        "sourceClassOrdinals": {
+          "$ref": "#/$defs/integerArray",
+          "minItems": 1
+        }
+      }
+    },
+    "pythonTemplate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "basis", "reason"],
+      "properties": {
+        "status": { "const": "unknown" },
+        "basis": { "const": "illustrative" },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "usageContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contextId",
+        "definitionId",
+        "path",
+        "sourceOccurrences",
+        "accessPattern",
+        "pythonTemplate"
+      ],
+      "properties": {
+        "contextId": { "$ref": "#/$defs/contextId" },
+        "definitionId": { "$ref": "#/$defs/definitionId" },
+        "path": { "type": "string", "pattern": "^Patient(?:\\.|$)" },
+        "sourceOccurrences": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/contextOccurrence" }
+        },
+        "accessPattern": { "type": "string", "pattern": "^Patient(?:\\.|$)" },
+        "pythonTemplate": { "$ref": "#/$defs/pythonTemplate" }
+      }
+    },
+    "typeUse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["definitionId", "memberId", "role"],
+      "properties": {
+        "definitionId": { "$ref": "#/$defs/definitionId" },
+        "memberId": { "$ref": "#/$defs/memberId" },
+        "role": { "enum": ["property", "argument", "return"] },
+        "argumentIndex": { "$ref": "#/$defs/nonNegativeInteger" }
+      }
+    },
+    "referenceResolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference",
+        "resolution",
+        "candidateDefinitionIds",
+        "candidateSourceClassOrdinals"
+      ],
+      "properties": {
+        "reference": { "$ref": "#/$defs/reference" },
+        "resolution": {
+          "enum": ["selected_definition", "external", "ambiguous", "unresolved"]
+        },
+        "candidateDefinitionIds": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/definitionId" }
+        },
+        "candidateSourceClassOrdinals": {
+          "$ref": "#/$defs/integerArray"
+        }
+      }
+    },
+    "supportingType": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["typeId", "raw", "usedBy", "referenceResolutions"],
+      "properties": {
+        "typeId": { "$ref": "#/$defs/typeId" },
+        "raw": { "$ref": "#/$defs/typeDescriptor" },
+        "usedBy": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/typeUse" }
+        },
+        "referenceResolutions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/referenceResolution" }
+        }
+      }
+    },
+    "duplicateGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["definitionId", "sourceClassOrdinals"],
+      "properties": {
+        "definitionId": { "$ref": "#/$defs/definitionId" },
+        "sourceClassOrdinals": {
+          "$ref": "#/$defs/integerArray",
+          "minItems": 2
+        }
+      }
+    },
+    "statistics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourcePatientClassRecords",
+        "uniqueDefinitions",
+        "contextOccurrences",
+        "uniqueUsageContexts",
+        "propertyDefinitions",
+        "methodDefinitions",
+        "supportingTypes",
+        "duplicateDefinitionGroups",
+        "patientRootProperties",
+        "patientRootMethods"
+      ],
+      "properties": {
+        "sourcePatientClassRecords": { "$ref": "#/$defs/nonNegativeInteger" },
+        "uniqueDefinitions": { "$ref": "#/$defs/nonNegativeInteger" },
+        "contextOccurrences": { "$ref": "#/$defs/nonNegativeInteger" },
+        "uniqueUsageContexts": { "$ref": "#/$defs/nonNegativeInteger" },
+        "propertyDefinitions": { "$ref": "#/$defs/nonNegativeInteger" },
+        "methodDefinitions": { "$ref": "#/$defs/nonNegativeInteger" },
+        "supportingTypes": { "$ref": "#/$defs/nonNegativeInteger" },
+        "duplicateDefinitionGroups": { "$ref": "#/$defs/nonNegativeInteger" },
+        "patientRootProperties": { "const": 9 },
+        "patientRootMethods": { "const": 25 }
+      }
+    },
+    "limitation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "statement", "basis"],
+      "properties": {
+        "code": { "type": "string", "pattern": "^[A-Z0-9_]+$" },
+        "statement": { "type": "string", "minLength": 1 },
+        "basis": { "enum": ["source", "derived"] }
+      }
+    }
+  }
+}

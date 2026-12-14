@@ -1,0 +1,576 @@
+{
+  "checks": [
+    {
+      "name": "independent_source_parse",
+      "passed": true
+    },
+    {
+      "name": "patient_9_properties_25_methods",
+      "passed": true
+    },
+    {
+      "errorCount": 0,
+      "name": "draft_2020_12_schema",
+      "passed": true
+    },
+    {
+      "name": "schema_negative_cases",
+      "passed": true
+    },
+    {
+      "name": "bidirectional_source_reconciliation",
+      "passed": true
+    },
+    {
+      "name": "retrieval_contract",
+      "passed": true
+    },
+    {
+      "name": "metadata_and_provenance",
+      "passed": true
+    },
+    {
+      "name": "original_files_unchanged",
+      "passed": true
+    },
+    {
+      "name": "deterministic_regeneration",
+      "passed": true
+    }
+  ],
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "--source",
+    "ScriptApiHtmlDoc_18.0.0/data/clinical_doc_data.js",
+    "--catalog",
+    "outputs/raystation-patient-api-18.0.0/raystation_patient_api_18.0.0.json",
+    "--schema",
+    "outputs/raystation-patient-api-18.0.0/raystation_patient_api.schema.json",
+    "--report",
+    "outputs/raystation-patient-api-18.0.0/validation-report.json",
+    "--baseline",
+    ".omx/ultragoal/original-source-hashes.json",
+    "--extractor",
+    "tools/raystation_patient_catalog/extract.mjs",
+    "--determinism-run"
+  ],
+  "determinism": {
+    "commands": [
+      [
+        "node",
+        "tools/raystation_patient_catalog/extract.mjs",
+        "--source",
+        "ScriptApiHtmlDoc_18.0.0/data/clinical_doc_data.js",
+        "--output-dir",
+        "/var/folders/r_/kgl9fvbj4ls3jby49gw2453h0000gn/T/tmp9tkx7_ji",
+        "--schema",
+        "outputs/raystation-patient-api-18.0.0/raystation_patient_api.schema.json"
+      ],
+      [
+        "node",
+        "tools/raystation_patient_catalog/extract.mjs",
+        "--source",
+        "ScriptApiHtmlDoc_18.0.0/data/clinical_doc_data.js",
+        "--output-dir",
+        "/var/folders/r_/kgl9fvbj4ls3jby49gw2453h0000gn/T/tmpyoklr2lc",
+        "--schema",
+        "outputs/raystation-patient-api-18.0.0/raystation_patient_api.schema.json"
+      ]
+    ],
+    "expectedInputHashes": {
+      "raystation_patient_api.schema.json": "dd0b02e2a4cfde760dcdada27d525d19899ad80ff725cf79d275da5a8d76bbd2",
+      "raystation_patient_api_18.0.0.json": "19f803e14f7b0cbf786f1e2afa0e19d9ebaf0f82b97060dcc1599b94051e1de5"
+    },
+    "inputCatalogSha256": "19f803e14f7b0cbf786f1e2afa0e19d9ebaf0f82b97060dcc1599b94051e1de5",
+    "node": "v25.8.0",
+    "parserAgreement": {
+      "independentPythonRawObjectSha256": "5e413d63fc845c752a2faad7f38e7149af19d055aeea3b9565d3267d441e7019",
+      "passed": true,
+      "producerNodeRawObjectSha256": [
+        "5e413d63fc845c752a2faad7f38e7149af19d055aeea3b9565d3267d441e7019",
+        "5e413d63fc845c752a2faad7f38e7149af19d055aeea3b9565d3267d441e7019"
+      ]
+    },
+    "passed": true,
+    "runs": [
+      {
+        "raystation_patient_api.schema.json": "dd0b02e2a4cfde760dcdada27d525d19899ad80ff725cf79d275da5a8d76bbd2",
+        "raystation_patient_api_18.0.0.json": "19f803e14f7b0cbf786f1e2afa0e19d9ebaf0f82b97060dcc1599b94051e1de5"
+      },
+      {
+        "raystation_patient_api.schema.json": "dd0b02e2a4cfde760dcdada27d525d19899ad80ff725cf79d275da5a8d76bbd2",
+        "raystation_patient_api_18.0.0.json": "19f803e14f7b0cbf786f1e2afa0e19d9ebaf0f82b97060dcc1599b94051e1de5"
+      }
+    ],
+    "stableAuthoredSchemaSha256": "dd0b02e2a4cfde760dcdada27d525d19899ad80ff725cf79d275da5a8d76bbd2"
+  },
+  "failures": [],
+  "hashes": {
+    "catalog": "19f803e14f7b0cbf786f1e2afa0e19d9ebaf0f82b97060dcc1599b94051e1de5",
+    "schema": "dd0b02e2a4cfde760dcdada27d525d19899ad80ff725cf79d275da5a8d76bbd2",
+    "source": "ef3d574baec4415a95616c446fcf20db64df1fb947492bed6ce2bf2aa007f12b"
+  },
+  "inputs": {
+    "catalog": "outputs/raystation-patient-api-18.0.0/raystation_patient_api_18.0.0.json",
+    "schema": "outputs/raystation-patient-api-18.0.0/raystation_patient_api.schema.json",
+    "source": "ScriptApiHtmlDoc_18.0.0/data/clinical_doc_data.js"
+  },
+  "mandatoryChecks": [
+    "independent_source_parse",
+    "patient_9_properties_25_methods",
+    "draft_2020_12_schema",
+    "schema_negative_cases",
+    "bidirectional_source_reconciliation",
+    "retrieval_contract",
+    "metadata_and_provenance",
+    "original_files_unchanged",
+    "deterministic_regeneration"
+  ],
+  "metadataErrors": [],
+  "originalFiles": {
+    "baselineFileCount": 141,
+    "changed": [],
+    "missing": [],
+    "passed": true
+  },
+  "parserAgreement": {
+    "independentPythonRawObjectSha256": "5e413d63fc845c752a2faad7f38e7149af19d055aeea3b9565d3267d441e7019",
+    "passed": true,
+    "producerNodeRawObjectSha256": [
+      "5e413d63fc845c752a2faad7f38e7149af19d055aeea3b9565d3267d441e7019",
+      "5e413d63fc845c752a2faad7f38e7149af19d055aeea3b9565d3267d441e7019"
+    ]
+  },
+  "patientRoot": {
+    "definitionId": "cls_164fb5b095e78f197d351b543d92f9c4b734204e76d50e6b7b8416cc9ddda226",
+    "expectedMethodCount": 25,
+    "expectedPropertyCount": 9,
+    "methodCount": 25,
+    "propertyCount": 9
+  },
+  "ready": true,
+  "reconciliation": {
+    "errors": {
+      "contextPayloadErrors": [],
+      "definitionPayloadErrors": [],
+      "duplicateContextIds": [],
+      "duplicateDefinitionIds": [],
+      "duplicateTypeIds": [],
+      "foreignKeyErrors": [],
+      "memberPayloadErrors": [],
+      "statisticsErrors": [],
+      "templateErrors": [],
+      "typePayloadErrors": []
+    },
+    "passed": true,
+    "sets": {
+      "contexts": {
+        "missing": [],
+        "missingCount": 0,
+        "truncated": false,
+        "unexpected": [],
+        "unexpectedCount": 0
+      },
+      "definitions": {
+        "missing": [],
+        "missingCount": 0,
+        "truncated": false,
+        "unexpected": [],
+        "unexpectedCount": 0
+      },
+      "duplicateGroups": {
+        "missing": [],
+        "missingCount": 0,
+        "truncated": false,
+        "unexpected": [],
+        "unexpectedCount": 0
+      },
+      "methods": {
+        "missing": [],
+        "missingCount": 0,
+        "truncated": false,
+        "unexpected": [],
+        "unexpectedCount": 0
+      },
+      "properties": {
+        "missing": [],
+        "missingCount": 0,
+        "truncated": false,
+        "unexpected": [],
+        "unexpectedCount": 0
+      },
+      "supportingTypes": {
+        "missing": [],
+        "missingCount": 0,
+        "truncated": false,
+        "unexpected": [],
+        "unexpectedCount": 0
+      }
+    }
+  },
+  "retrieval": {
+    "accessPatternsComparedAsData": 108330,
+    "errors": [],
+    "exactPathExample": "Patient.Cases[].Examinations[]",
+    "exactPathResultContextIds": [
+      "ctx_a57eb70b41c06ffc541c8486403a32d461affff58d21d297752c0e181360fe74",
+      "ctx_c1ca0ccdf997b285d64311c6ae3dbf929d1d61891a9f00237c5f6067bfc44372",
+      "ctx_d2bcac3a770daedee8c148307e25059511bf314dcf2133f035d9173df9efe69f"
+    ],
+    "examinationContextCount": 325,
+    "passed": true,
+    "patientDefinitionCount": 1,
+    "patientMemberLookups": {
+      "PatientID": {
+        "compatibleIds": [
+          "mem_d27360676e6f3ee23179ccac46a1af6e47ad030e0197a08b3e174e3b1abd85da"
+        ],
+        "exactIds": [
+          "mem_d27360676e6f3ee23179ccac46a1af6e47ad030e0197a08b3e174e3b1abd85da"
+        ]
+      },
+      "Save": {
+        "compatibleIds": [
+          "mem_52550bdc10679daa713f6193da3dea2b0d228f090c0dff68611ba28e08816d66"
+        ],
+        "exactIds": [
+          "mem_52550bdc10679daa713f6193da3dea2b0d228f090c0dff68611ba28e08816d66"
+        ]
+      }
+    },
+    "polymorphicPathCount": 9361,
+    "polymorphicPathsWithSubtypeMetadata": 6576,
+    "segmentSafePrefix": "Patient.Cases[]",
+    "segmentSafePrefixResultCount": 108325,
+    "treatmentPlanVariantIds": [
+      "cls_7aa770ca318c5dc55a17b774bf27d6db9a5916997ef0005dba7275c93db79add",
+      "cls_8c62803f4c45ac7f34e8e81de99edc93beffee7a5de52304215fbace45246b2e"
+    ]
+  },
+  "schemaNegativeCases": {
+    "cases": [
+      {
+        "errorPath": [],
+        "message": "Additional properties are not allowed ('unexpectedOwnedField' was unexpected)",
+        "name": "closed_root_object",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "catalogMetadata"
+        ],
+        "message": "'documentationVersion' is a required property",
+        "name": "missing_documentation_version",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "catalogMetadata"
+        ],
+        "message": "Additional properties are not allowed ('unexpectedOwnedField' was unexpected)",
+        "name": "closed_catalog_metadata",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "catalogMetadata",
+          "source"
+        ],
+        "message": "Additional properties are not allowed ('unexpectedOwnedField' was unexpected)",
+        "name": "closed_source_record",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "classDefinitions",
+          0
+        ],
+        "message": "Additional properties are not allowed ('unexpectedOwnedField' was unexpected)",
+        "name": "closed_nested_definition",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "classDefinitions",
+          0,
+          "classMetadata"
+        ],
+        "message": "Additional properties are not allowed ('unexpectedOwnedField' was unexpected)",
+        "name": "closed_class_metadata",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "classDefinitions",
+          0,
+          "definitionId"
+        ],
+        "message": "'bad-id' does not match '^cls_[a-f0-9]{64}$'",
+        "name": "invalid_definition_id_pattern",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "classDefinitions",
+          0,
+          "properties",
+          0,
+          "kind"
+        ],
+        "message": "'property' was expected",
+        "name": "invalid_member_kind",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "classDefinitions",
+          0,
+          "properties",
+          0
+        ],
+        "message": "Additional properties are not allowed ('unexpectedOwnedField' was unexpected)",
+        "name": "closed_property_member",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "classDefinitions",
+          0,
+          "properties",
+          0,
+          "raw"
+        ],
+        "message": "Additional properties are not allowed ('unexpectedOwnedField' was unexpected)",
+        "name": "closed_property_raw",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "classDefinitions",
+          0,
+          "properties",
+          0,
+          "raw",
+          "Type"
+        ],
+        "message": "Additional properties are not allowed ('unexpectedOwnedField' was unexpected)",
+        "name": "closed_property_type_descriptor",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "classDefinitions",
+          0,
+          "properties",
+          0,
+          "sourceOccurrences",
+          0
+        ],
+        "message": "Additional properties are not allowed ('unexpectedOwnedField' was unexpected)",
+        "name": "closed_property_source_occurrence",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "classDefinitions",
+          0,
+          "methods",
+          0
+        ],
+        "message": "Additional properties are not allowed ('unexpectedOwnedField' was unexpected)",
+        "name": "closed_method_member",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "classDefinitions",
+          0,
+          "methods",
+          0,
+          "raw"
+        ],
+        "message": "Additional properties are not allowed ('unexpectedOwnedField' was unexpected)",
+        "name": "closed_method_raw",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "classDefinitions",
+          0,
+          "methods",
+          0,
+          "raw",
+          "ArgumentNames"
+        ],
+        "message": "'not-an-array' is not of type 'array'",
+        "name": "method_argument_names_must_be_array",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "usageContexts",
+          0
+        ],
+        "message": "'definitionId' is a required property",
+        "name": "missing_context_definition_reference",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "usageContexts",
+          0
+        ],
+        "message": "'path' is a required property",
+        "name": "missing_context_path",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "usageContexts",
+          0
+        ],
+        "message": "Additional properties are not allowed ('unexpectedOwnedField' was unexpected)",
+        "name": "closed_usage_context",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "usageContexts",
+          0,
+          "sourceOccurrences",
+          0
+        ],
+        "message": "Additional properties are not allowed ('unexpectedOwnedField' was unexpected)",
+        "name": "closed_context_occurrence",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "usageContexts",
+          0,
+          "pythonTemplate"
+        ],
+        "message": "Additional properties are not allowed ('unexpectedOwnedField' was unexpected)",
+        "name": "closed_python_template",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "usageContexts",
+          0,
+          "pythonTemplate",
+          "status"
+        ],
+        "message": "'unknown' was expected",
+        "name": "forbidden_runtime_template_status",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "supportingTypes",
+          0
+        ],
+        "message": "Additional properties are not allowed ('unexpectedOwnedField' was unexpected)",
+        "name": "closed_supporting_type",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "supportingTypes",
+          0,
+          "usedBy",
+          0
+        ],
+        "message": "Additional properties are not allowed ('unexpectedOwnedField' was unexpected)",
+        "name": "closed_type_use",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "supportingTypes",
+          0,
+          "referenceResolutions",
+          0
+        ],
+        "message": "Additional properties are not allowed ('unexpectedOwnedField' was unexpected)",
+        "name": "closed_reference_resolution",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "supportingTypes",
+          0,
+          "referenceResolutions",
+          0,
+          "reference"
+        ],
+        "message": "Additional properties are not allowed ('unexpectedOwnedField' was unexpected)",
+        "name": "closed_raw_reference",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "statistics"
+        ],
+        "message": "Additional properties are not allowed ('unexpectedOwnedField' was unexpected)",
+        "name": "closed_statistics",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "duplicateGroups",
+          0
+        ],
+        "message": "Additional properties are not allowed ('unexpectedOwnedField' was unexpected)",
+        "name": "closed_duplicate_group",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "limitations",
+          0
+        ],
+        "message": "Additional properties are not allowed ('unexpectedOwnedField' was unexpected)",
+        "name": "closed_limitation",
+        "rejected": true
+      },
+      {
+        "errorPath": [
+          "limitations",
+          0,
+          "basis"
+        ],
+        "message": "'guessed' is not one of ['source', 'derived']",
+        "name": "unknown_evidence_basis",
+        "rejected": true
+      }
+    ],
+    "passed": true,
+    "positiveCases": [
+      {
+        "accepted": true,
+        "errors": [],
+        "name": "minimal_patient_property_method_context"
+      },
+      {
+        "accepted": true,
+        "errors": [],
+        "name": "null_empty_and_omitted_optional_fields"
+      }
+    ]
+  },
+  "sourceInventory": {
+    "sourceClassRecords": 379,
+    "supportingTypes": 691,
+    "uniqueDefinitions": 379,
+    "uniqueMethods": 1236,
+    "uniqueProperties": 2371,
+    "uniqueUsageContexts": 108330,
+    "usageContexts": 108330
+  },
+  "validator": {
+    "implementation": "independent-python-json-decoder",
+    "jsonschema": "4.26.0",
+    "python": "3.14.4"
+  }
+}
